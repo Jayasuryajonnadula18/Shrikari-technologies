@@ -7,7 +7,7 @@ const outputDirectory = join(projectRoot, "_site");
 
 mkdirSync(outputDirectory, { recursive: true });
 
-for (const file of ["index.html", "accessories.html", "laptop-repair.html", "software-installation.html", "favicon.svg"]) {
+for (const file of ["index.html", "accessories.html", "laptop-repair.html", "software-installation.html", "cctv-installation.html", "favicon.svg", "favicon.png"]) {
     cpSync(join(projectRoot, file), join(outputDirectory, file));
 }
 

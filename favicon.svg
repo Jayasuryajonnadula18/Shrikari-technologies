@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Nikilesh Solution">
-  <!-- Deep navy-slate squircle -->
-  <rect x="4" y="4" width="56" height="56" rx="13" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-
-  <!-- Left pillar + seamless diagonal in crisp white (flush at x=39, zero overhang) -->
-  <path d="M18 47V17h7l14 19.5V47L25 27.5V47h-7Z" fill="#F8FAFC"/>
-
-  <!-- Right pillar flush with diagonal at x=39..46, y=26..47 -->
-  <path d="M39 27.2c0-.66.54-1.2 1.2-1.2h4.6c.66 0 1.2.54 1.2 1.2V47h-7V27.2Z" fill="#2563EB"/>
-
-  <!-- Emerald rounded-square cap aligned at x=39..46, y=17..24 -->
-  <rect x="39" y="17" width="7" height="7" rx="1.8" fill="#22C55E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Srikari Technologies">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0A2240" stroke="#1E3A5F" stroke-width="1.5"/>
+  <path d="M41.5 21.5c0-3.3-3.8-5.5-9.5-5.5-5.8 0-9.5 2.5-9.5 6.4 0 4.3 3.7 6.1 10.1 7.4 5.8 1.2 9.9 2.7 9.9 8.2 0 5.1-4.3 8.5-10.8 8.5-6.4 0-10.7-2.8-11.2-7.3h6.4c.5 1.8 2.2 2.9 4.9 2.9 2.8 0 4.6-1.2 4.6-3.2 0-2.1-1.7-3.1-5.6-3.9l-2.6-.5c-6.8-1.4-10.3-4.2-10.3-9.5 0-5.8 4.8-9.5 12-9.5 7 0 11.4 3.4 11.9 8.2h-6.3Z" fill="#F8FAFC"/>
+  <circle cx="44.5" cy="18.5" r="3.5" fill="#007BFF"/>
 </svg>

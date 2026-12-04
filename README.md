@@ -1,6 +1,6 @@
-# Nikilesh Solutions demo
+# Srikari Technologies
 
-A static, multi-page website demo for Nikilesh Solutions. The site includes business contact details and is intended for public demonstration.
+A static, multi-page website for Srikari Technologies in Mangalagiri. The site includes business services and contact details.
 
 ## Build locally
 
