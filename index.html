@@ -37,6 +37,25 @@
                 }
             }
         </script>
+        <script>
+            if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+            }
+
+            const navEntry = performance.getEntriesByType?.("navigation")?.[0];
+            const isReload = navEntry ? navEntry.type === "reload" : performance.navigation?.type === 1;
+
+            if (isReload && window.location.hash) {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+
+            if (isReload || !window.location.hash) {
+                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                window.addEventListener("load", () => {
+                    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                }, { once: true });
+            }
+        </script>
     </head>
     <body class="bg-[#F7E7CE]">
         <div class="flex min-h-7 w-full flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-[#65000B] px-2 py-1 sm:gap-x-8">
