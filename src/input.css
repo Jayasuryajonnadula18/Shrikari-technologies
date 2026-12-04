@@ -16,19 +16,6 @@ html {
 
 :target {
     scroll-margin-block: 5.5rem 1.5rem;
-    animation: section-arrive 1100ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes section-arrive {
-    0%, 100% {
-        outline: 2px solid transparent;
-        outline-offset: -2px;
-    }
-
-    30% {
-        outline: 2px solid rgb(101 0 11 / 0.16);
-        outline-offset: -4px;
-    }
 }
 
 #more-menu-button[aria-expanded="true"] span:first-child {
@@ -96,7 +83,7 @@ html {
 
 @keyframes brand-marquee-scroll {
     to {
-        transform: translateX(-50%);
+        transform: translate3d(-50%, 0, 0);
     }
 }
 
@@ -109,6 +96,7 @@ html {
 .brand-marquee-track {
     display: flex;
     width: max-content;
+    will-change: transform;
     animation: brand-marquee-scroll 30s linear infinite;
 }
 
@@ -173,6 +161,9 @@ html {
     position: fixed;
     inset: 0;
     pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
 .hero-copy-enter {
@@ -197,39 +188,41 @@ html {
 @keyframes stats-reveal {
     from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translate3d(0, 12px, 0);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 #stats-ribbon.stats-ready:not(.is-visible) .stat-item {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 12px, 0);
 }
 
 #stats-ribbon.is-visible .stat-item {
-    animation: stats-reveal 600ms ease-out both;
+    animation: stats-reveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 #stats-ribbon.is-visible .stat-item:nth-child(2) {
-    animation-delay: 180ms;
+    animation-delay: 100ms;
 }
 
 #stats-ribbon.is-visible .stat-item:nth-child(3) {
-    animation-delay: 360ms;
+    animation-delay: 200ms;
 }
 
 @keyframes staggered-card-reveal {
     from {
         opacity: 0;
+        transform: translate3d(0, 12px, 0);
     }
 
     to {
         opacity: 1;
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -238,19 +231,19 @@ html {
 }
 
 #service-card-grid.is-visible .service-card {
-    animation: staggered-card-reveal 500ms ease-out both;
+    animation: staggered-card-reveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 #service-card-grid.is-visible .service-card:nth-child(2) {
-    animation-delay: 160ms;
+    animation-delay: 90ms;
 }
 
 #service-card-grid.is-visible .service-card:nth-child(3) {
-    animation-delay: 320ms;
+    animation-delay: 180ms;
 }
 
 #service-card-grid.is-visible .service-card:nth-child(4) {
-    animation-delay: 480ms;
+    animation-delay: 270ms;
 }
 
 #benefits-carousel.benefits-ready:not(.is-visible) .benefit-card {
@@ -258,28 +251,24 @@ html {
 }
 
 #benefits-carousel.is-visible .benefit-card {
-    animation: staggered-card-reveal 500ms ease-out both;
+    animation: staggered-card-reveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 #benefits-carousel.is-visible .benefit-card:nth-child(2) {
-    animation-delay: 160ms;
+    animation-delay: 90ms;
 }
 
 #benefits-carousel.is-visible .benefit-card:nth-child(3) {
-    animation-delay: 320ms;
+    animation-delay: 180ms;
 }
 
 #benefits-carousel.is-visible .benefit-card:nth-child(4) {
-    animation-delay: 480ms;
+    animation-delay: 270ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    :target {
-        animation: none;
     }
 
     #more-menu:not(.hidden) {
