@@ -57,6 +57,12 @@
         </script>
     </head>
     <body class="bg-[#F7E7CE]">
+        <div id="site-preloader" aria-hidden="true" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FFF9F0] px-6">
+            <img src="./favicon.png" alt="" width="2172" height="724" decoding="sync" class="h-14 w-auto object-contain sm:h-16">
+            <div class="mt-6 h-0.5 w-36 overflow-hidden rounded-full bg-[#65000B]/15">
+                <div class="preloader-bar-track h-full w-1/2 rounded-full bg-[#65000B]"></div>
+            </div>
+        </div>
         <div class="flex min-h-7 w-full flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-[#65000B] px-2 py-1 sm:gap-x-8">
             <span class="font-bitcount text-xs font-light text-white sm:text-sm">Speedy Repairs</span>
             <span class="font-bitcount text-xs font-light text-white sm:text-sm">Affordable fixes</span>
@@ -733,6 +739,40 @@
                 heroVideo.addEventListener("pause", syncPlaybackUI);
                 syncPlaybackUI();
                 syncMuteUI();
+            }
+
+            const preloader = document.querySelector("#site-preloader");
+            if (preloader) {
+                const startTime = performance.now();
+                const minDisplayMs = 550;
+                const maxWaitMs = 2400;
+                let dismissed = false;
+
+                const dismissPreloader = () => {
+                    if (dismissed) return;
+                    dismissed = true;
+                    const elapsed = performance.now() - startTime;
+                    const delay = Math.max(0, minDisplayMs - elapsed);
+                    window.setTimeout(() => {
+                        preloader.classList.add("is-done");
+                    }, delay);
+                };
+
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    preloader.classList.add("is-done");
+                } else {
+                    if (heroVideo) {
+                        if (heroVideo.readyState >= 3) {
+                            dismissPreloader();
+                        } else {
+                            heroVideo.addEventListener("canplay", dismissPreloader, { once: true });
+                            heroVideo.addEventListener("playing", dismissPreloader, { once: true });
+                        }
+                    } else {
+                        window.addEventListener("load", dismissPreloader, { once: true });
+                    }
+                    window.setTimeout(dismissPreloader, maxWaitMs);
+                }
             }
         </script>
     </body>
