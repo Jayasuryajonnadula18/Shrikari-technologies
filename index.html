@@ -9,7 +9,6 @@
         <meta property="og:description" content="Windows PC, laptop, and tablet repair, custom computer builds, software and IT support, and CCTV camera installation in Mangalagiri.">
         <meta property="og:image" content="./assets/optimized/hero.jpg">
         <title>Srikari Technologies | Laptop and PC Repair, Upgrades, CCTV and IT Support in Mangalagiri</title>
-        <link rel="preload" as="image" href="./assets/optimized/hero.avif" type="image/avif" fetchpriority="high">
         <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
         <link href="./dist/output.css?v=6" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,11 +110,7 @@
             </div>
         </nav>
         <section id="hero" class="hero-parallax relative h-[72vh] min-h-[28rem] w-full overflow-hidden bg-slate-900 sm:h-[78vh]">
-            <picture class="hero-media-fixed">
-                <source srcset="./assets/optimized/hero.avif" type="image/avif">
-                <img src="./assets/optimized/hero.jpg" alt="" fetchpriority="high" decoding="sync" class="h-full w-full object-cover object-center">
-            </picture>
-            <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-label="Srikari Technologies repair, custom PC build, and CCTV installation showcase" class="hero-media-fixed h-full w-full object-cover object-center opacity-0 transition-opacity duration-500">
+            <video id="hero-video" autoplay muted loop playsinline preload="auto" fetchpriority="high" poster="./assets/optimized/hero.jpg" aria-label="Srikari Technologies repair, custom PC build, and CCTV installation showcase" class="hero-media-fixed h-full w-full object-cover object-center">
                 <source src="./assets/optimized/hero-compilation.mp4" type="video/mp4">
             </video>
             <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-black/10"></div>
@@ -714,22 +709,14 @@
                     heroMuteToggle.setAttribute("title", isMuted ? "Unmute" : "Mute");
                 };
 
-                const revealHeroVideo = () => {
-                    heroVideo.classList.remove("opacity-0");
-                    heroVideo.classList.add("opacity-100");
-                };
-
                 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                     heroVideo.pause();
-                } else if (!heroVideo.paused && heroVideo.readyState >= 3) {
-                    revealHeroVideo();
-                } else {
-                    heroVideo.addEventListener("playing", revealHeroVideo, { once: true });
+                } else if (heroVideo.paused) {
+                    void heroVideo.play().catch(() => {});
                 }
 
                 heroPauseToggle.addEventListener("click", () => {
                     if (heroVideo.paused) {
-                        revealHeroVideo();
                         void heroVideo.play();
                     } else {
                         heroVideo.pause();
