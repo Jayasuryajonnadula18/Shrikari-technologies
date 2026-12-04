@@ -110,12 +110,34 @@
                 
             </div>
         </nav>
-        <section id="hero" class="hero-parallax relative h-[72vh] min-h-[28rem] w-full overflow-hidden bg-slate-400 sm:h-[78vh]">
-            <picture class="hero-media-fixed">
-                <source srcset="./assets/optimized/hero.avif" type="image/avif">
-                <img src="./assets/optimized/hero.jpg" alt="" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-center">
-            </picture>
-            <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-black/10"></div>
+        <section id="hero" class="hero-parallax relative h-[72vh] min-h-[28rem] w-full overflow-hidden bg-slate-900 sm:h-[78vh]">
+            <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="./assets/optimized/hero.jpg" aria-label="Srikari Technologies repair, custom PC build, and CCTV installation showcase" class="hero-media-fixed h-full w-full object-cover object-center">
+                <source src="./assets/optimized/hero-compilation.mp4" type="video/mp4">
+            </video>
+            <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-black/10"></div>
+            <div class="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-6 sm:top-6">
+                <button id="hero-pause-toggle" type="button" aria-label="Pause background video" aria-pressed="false" title="Pause" class="inline-flex size-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <svg id="hero-pause-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-4">
+                        <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                        <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                    </svg>
+                    <svg id="hero-play-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="hidden size-4 translate-x-0.5">
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"></path>
+                    </svg>
+                </button>
+                <button id="hero-mute-toggle" type="button" aria-label="Unmute background video" aria-pressed="false" title="Unmute" class="inline-flex size-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <svg id="hero-muted-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                        <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+                        <path d="m22 9-6 6"></path>
+                        <path d="m16 9 6 6"></path>
+                    </svg>
+                    <svg id="hero-unmuted-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden size-4">
+                        <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </button>
+            </div>
             <div class="hero-copy-enter hero-copy-position">
                 <h1 class="max-w-5xl font-cinzel text-2xl font-normal uppercase leading-tight tracking-[0.08em] text-white sm:text-4xl lg:text-[2.65rem]">Fast repairs. Custom builds. Reliable security.</h1>
             </div>
@@ -658,6 +680,58 @@
                 }
 
                 updateQuickContactVisibility();
+            }
+
+            const heroVideo = document.querySelector("#hero-video");
+            const heroPauseToggle = document.querySelector("#hero-pause-toggle");
+            const heroMuteToggle = document.querySelector("#hero-mute-toggle");
+
+            if (heroVideo && heroPauseToggle && heroMuteToggle) {
+                const pauseIcon = heroPauseToggle.querySelector("#hero-pause-icon");
+                const playIcon = heroPauseToggle.querySelector("#hero-play-icon");
+                const mutedIcon = heroMuteToggle.querySelector("#hero-muted-icon");
+                const unmutedIcon = heroMuteToggle.querySelector("#hero-unmuted-icon");
+
+                const syncPlaybackUI = () => {
+                    const isPaused = heroVideo.paused;
+                    pauseIcon?.classList.toggle("hidden", isPaused);
+                    playIcon?.classList.toggle("hidden", !isPaused);
+                    heroPauseToggle.setAttribute("aria-pressed", String(isPaused));
+                    heroPauseToggle.setAttribute("aria-label", isPaused ? "Play background video" : "Pause background video");
+                    heroPauseToggle.setAttribute("title", isPaused ? "Play" : "Pause");
+                };
+
+                const syncMuteUI = () => {
+                    const isMuted = heroVideo.muted;
+                    mutedIcon?.classList.toggle("hidden", !isMuted);
+                    unmutedIcon?.classList.toggle("hidden", isMuted);
+                    heroMuteToggle.setAttribute("aria-pressed", String(!isMuted));
+                    heroMuteToggle.setAttribute("aria-label", isMuted ? "Unmute background video" : "Mute background video");
+                    heroMuteToggle.setAttribute("title", isMuted ? "Unmute" : "Mute");
+                };
+
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    heroVideo.pause();
+                }
+
+                heroPauseToggle.addEventListener("click", () => {
+                    if (heroVideo.paused) {
+                        void heroVideo.play();
+                    } else {
+                        heroVideo.pause();
+                    }
+                    syncPlaybackUI();
+                });
+
+                heroMuteToggle.addEventListener("click", () => {
+                    heroVideo.muted = !heroVideo.muted;
+                    syncMuteUI();
+                });
+
+                heroVideo.addEventListener("play", syncPlaybackUI);
+                heroVideo.addEventListener("pause", syncPlaybackUI);
+                syncPlaybackUI();
+                syncMuteUI();
             }
         </script>
     </body>
